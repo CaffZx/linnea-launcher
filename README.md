@@ -30,7 +30,10 @@
 
 ## 下载
 
-到本仓库的 **Releases** 页面下载 `莉奈娅启动器-v1.9-win-x64.zip`（轻量版）或 `...-selfcontained.zip`（完整版，自带运行时）。
+到本仓库的 **Releases** 页面下载：
+
+- `linnea-launcher-v1.9-win-x64.zip`（轻量版，需 .NET 8 Desktop Runtime，约 14MB）
+- `linnea-launcher-v1.9-win-x64-selfcontained.zip`（完整版，自带运行时，约 76MB，推荐给朋友）
 
 两种包里的功能完全一致，区别只在于是否要自己装 .NET 8 Desktop Runtime；**不想折腾运行时的朋友建议直接下完整版**。
 
