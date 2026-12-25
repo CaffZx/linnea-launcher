@@ -1,0 +1,14 @@
+# build outputs
+bin/
+obj/
+publish/
+publish-full/
+.vs/
+*.user
+
+# runtime logs / local settings (never commit)
+*.log
+ui-settings.ini
+fps_overlay_error.log
+Launcher.log
+heartbeat.log

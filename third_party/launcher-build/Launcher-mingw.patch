@@ -1,0 +1,28 @@
+﻿diff --git "a/C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\_tools\\fufu-src\\source\\Launcher\\Launcher.cpp" "b/C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\_tools\\launcher-build\\Launcher.cpp"
+index 9395e21..762a3e7 100644
+--- "a/C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\_tools\\fufu-src\\source\\Launcher\\Launcher.cpp"
++++ "b/C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\_tools\\launcher-build\\Launcher.cpp"
+@@ -1,4 +1,4 @@
+-﻿/*
++/*
+ Copyright (c) FufuLauncher Dev Team. All rights reserved.
+ Licensed under the AGPL-3.0 License.
+ */
+@@ -65,7 +65,7 @@ void WriteLog(const std::string& message)
+     std::stringstream ss;
+     ss << std::put_time(&tm, "%Y-%m-%d %H:%M:%S");
+ 
+-    std::ofstream logFile(GetLogFilePath(), std::ios::app);
++    std::ofstream logFile(GetLogFilePath().c_str(), std::ios::app);
+     if (logFile.is_open())
+     {
+         logFile << "[" << ss.str() << "] " << message << std::endl;
+@@ -124,7 +124,7 @@ bool InjectDll(HANDLE hProcess, const std::wstring& dllPath)
+ std::vector<std::wstring> ExtractDllsFromIni(const std::wstring& iniPath)
+ {
+     std::vector<std::wstring> dllList;
+-    std::ifstream file(iniPath);
++    std::ifstream file(iniPath.c_str());
+     std::string line;
+ 
+     while (std::getline(file, line))

@@ -1,0 +1,170 @@
+<Window x:Class="FufuConsole.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="莉奈娅启动器" Width="1080" Height="732"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        PreviewKeyDown="Window_PreviewKeyDown" PreviewMouseDown="Window_PreviewMouseDown">
+    <Border x:Name="RootBorder" Margin="14" CornerRadius="24" Background="{StaticResource Bg}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="4" Direction="270" Opacity="0.28" Color="#8A5A5A"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="38"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- custom title bar -->
+            <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <Button Style="{StaticResource ChromeButton}" Content="&#xE921;" Click="Minimize_Click" ToolTip="最小化"/>
+                    <Button Style="{StaticResource CloseChromeButton}" Content="&#xE8BB;" Click="Close_Click" ToolTip="关闭" Margin="2,0,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- body -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- sidebar -->
+                <Border Grid.Column="0" CornerRadius="0,0,0,22">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#FFF2EC" Offset="0"/>
+                            <GradientStop Color="#FFE8E0" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid Margin="16,6,16,14">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- hero -->
+                        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,4,0,0">
+                            <Border Width="94" Height="94" CornerRadius="47">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="/Assets/hero_512.png" Stretch="UniformToFill"/>
+                                </Border.Background>
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.18" Color="#C97A7A"/>
+                                </Border.Effect>
+                            </Border>
+                            <TextBlock Text="莉奈娅启动器" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Text}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                            <TextBlock Text="莉奈娅的本地小工坊" FontSize="10.5" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                            <Border Background="#CCFFFFFF" CornerRadius="10" Padding="9,4" Margin="0,9,0,0" HorizontalAlignment="Center">
+                                <TextBlock x:Name="PluginChip" Text="原神 7.3 · 插件 1.7.3" FontSize="10" Foreground="{StaticResource AccentDark}"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- nav -->
+                        <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                            <RadioButton x:Name="NavStart" Style="{StaticResource NavItem}" GroupName="nav" Tag="start" Checked="Nav_Checked" AutomationProperties.Name="启动">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="/Assets/icons/play.png" Width="24" Height="24" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="启动" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="NavDisplay" Style="{StaticResource NavItem}" GroupName="nav" Tag="display" Checked="Nav_Checked" AutomationProperties.Name="帧率与画面">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="/Assets/icons/gem.png" Width="24" Height="24" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="帧率与画面" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="NavCamera" Style="{StaticResource NavItem}" GroupName="nav" Tag="camera" Checked="Nav_Checked" AutomationProperties.Name="视角与镜头">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="/Assets/icons/wings.png" Width="24" Height="24" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="视角与镜头" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="NavGameplay" Style="{StaticResource NavItem}" GroupName="nav" Tag="gameplay" Checked="Nav_Checked" AutomationProperties.Name="玩法与快捷">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="/Assets/icons/gift.png" Width="24" Height="24" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="玩法与快捷" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="NavAdvanced" Style="{StaticResource NavItem}" GroupName="nav" Tag="advanced" Checked="Nav_Checked" AutomationProperties.Name="高级 · DEV">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="/Assets/icons/gear.png" Width="24" Height="24" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="高级 · DEV" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+
+                        <!-- status card -->
+                        <Border Grid.Row="3" Background="#B8FFFFFF" CornerRadius="16" Padding="14,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="/Assets/icons/creature_heart.png" Width="22" Height="22" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="游戏状态" FontSize="10.5" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                    <TextBlock x:Name="StatusText" Text="未运行" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="StatusMsg" Text="" FontSize="11" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="FPS 悬浮窗" FontSize="11.5" Foreground="{StaticResource Text}" VerticalAlignment="Center"/>
+                                    <ToggleButton x:Name="SidebarFpsToggle" Grid.Column="1" Style="{StaticResource CuteToggle}" AutomationProperties.Name="FpsOverlaySidebar" Click="FpsOverlayToggle_Click" ToolTip="游戏内左上角显示 FPS / CPU / GPU；关闭启动器后悬浮窗会一起消失"/>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Style="{StaticResource GhostButton}" Content="结束游戏" Padding="10,6" FontSize="11.5" Click="EndGame_Click"/>
+                                    <Button Style="{StaticResource GhostButton}" Content="打开目录" Padding="10,6" FontSize="11.5" Margin="8,0,0,0" Click="OpenDir_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Grid.Row="4" Text="v1.9 · 本地精简版" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- main area -->
+                <Grid Grid.Column="1" ClipToBounds="True">
+                    <Ellipse Width="420" Height="420" Fill="#FFE9E2" Opacity="0.55" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-130,-130,0" IsHitTestVisible="False"/>
+                    <Ellipse Width="300" Height="300" Fill="#FFF0D6" Opacity="0.6" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-100,-120" IsHitTestVisible="False"/>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="28,4,26,6" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image x:Name="PageIcon" Width="42" Height="42" VerticalAlignment="Center" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="PageTitle" Text="启动" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Text}"/>
+                                    <TextBlock x:Name="PageSub" Text="" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="SaveHint" Text="改动即保存" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Button x:Name="TopLaunchButton" Style="{StaticResource PrimaryButton}" Content="启动游戏" Padding="20,10" Click="Launch_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <ScrollViewer x:Name="ContentScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="28,2,18,0" FocusVisualStyle="{x:Null}">
+                            <StackPanel x:Name="PagePanel" Margin="0,0,10,8"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

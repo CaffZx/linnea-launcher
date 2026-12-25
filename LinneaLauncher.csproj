@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>莉奈娅启动器</AssemblyName>
+    <RootNamespace>FufuConsole</RootNamespace>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.9.0</Version>
+    <AssemblyTitle>莉奈娅启动器</AssemblyTitle>
+    <Product>莉奈娅启动器</Product>
+    <Company>本地工具</Company>
+    <Description>莉奈娅启动器（本地精简版 · 全功能）</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.2.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\hero_512.png" />
+    <Resource Include="Assets\icon.ico" />
+    <Resource Include="Assets\icons\*.png" />
+  </ItemGroup>
+</Project>
